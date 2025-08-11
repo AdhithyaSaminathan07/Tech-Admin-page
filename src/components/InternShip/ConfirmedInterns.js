@@ -4,6 +4,7 @@ import axios from "axios";
 const ConfirmedInterns = () => {
   const [interns, setInterns] = useState([]);
 
+  // Fetch confirmed students on load
   useEffect(() => {
     axios
       .get("http://localhost:5001/api/confirmed")
@@ -14,34 +15,38 @@ const ConfirmedInterns = () => {
       .catch((err) => console.error("Error:", err));
   }, []);
 
-  // Handle Entry button click
-  const handleEntry = (id) => {
-    console.log("Entry clicked for:", id);
+  // Handle Entry click
+  const handleEntry = async (email) => {
+    try {
+      const res = await axios.post("http://localhost:5001/api/entry", { email });
+      alert(res.data.message);
 
-    // Optional: Send to backend
-    // axios.post(`/api/inhouse/entry/${id}`)
-
-    // Update state so UI changes
-    setInterns((prev) =>
-      prev.map((student) =>
-        student._id === id ? { ...student, inHouseStatus: "Entry" } : student
-      )
-    );
+      // Update UI instantly
+      setInterns((prev) =>
+        prev.map((student) =>
+          student.email === email ? { ...student, inHouseStatus: "Entry" } : student
+        )
+      );
+    } catch (err) {
+      alert(err.response?.data?.message || "Error moving student");
+    }
   };
 
-  // Handle Exit button click
-  const handleExit = (id) => {
-    console.log("Exit clicked for:", id);
+  // Handle Exit click
+  const handleExit = async (email) => {
+    try {
+      const res = await axios.post("http://localhost:5001/api/exit", { email }); // Make sure this route exists
+      alert(res.data.message);
 
-    // Optional: Send to backend
-    // axios.post(`/api/inhouse/exit/${id}`)
-
-    // Update state so UI changes
-    setInterns((prev) =>
-      prev.map((student) =>
-        student._id === id ? { ...student, inHouseStatus: "Exit" } : student
-      )
-    );
+      // Update UI instantly
+      setInterns((prev) =>
+        prev.map((student) =>
+          student.email === email ? { ...student, inHouseStatus: "Exit" } : student
+        )
+      );
+    } catch (err) {
+      alert(err.response?.data?.message || "Error marking exit");
+    }
   };
 
   return (
@@ -86,13 +91,13 @@ const ConfirmedInterns = () => {
                 ) : (
                   <div className="flex justify-center gap-2">
                     <button
-                      onClick={() => handleEntry(student._id)}
+                      onClick={() => handleEntry(student.email)}
                       className="bg-green-500 hover:bg-green-600 text-white font-bold px-4 py-2 rounded-md"
                     >
                       Entry
                     </button>
                     <button
-                      onClick={() => handleExit(student._id)}
+                      onClick={() => handleExit(student.email)}
                       className="bg-red-500 hover:bg-red-600 text-white font-bold px-4 py-2 rounded-md"
                     >
                       Exit
