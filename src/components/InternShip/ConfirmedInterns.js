@@ -6,8 +6,7 @@ const ConfirmedInterns = () => {
 
   // Fetch confirmed students on load
   useEffect(() => {
-    axios
-      .get("http://localhost:5001/api/confirmed")
+    axios.get("http://localhost:5001/api/internships/confirmed")
       .then((res) => {
         console.log("Fetched Confirmed Students:", res.data);
         setInterns(res.data);
@@ -18,7 +17,7 @@ const ConfirmedInterns = () => {
   // Handle Entry click
   const handleEntry = async (email) => {
     try {
-      const res = await axios.post("http://localhost:5001/api/entry", { email });
+      const res = await axios.post("http://localhost:5001/api/internships/entry", { email });
       alert(res.data.message);
 
       // Update UI instantly
@@ -35,7 +34,7 @@ const ConfirmedInterns = () => {
   // Handle Exit click
   const handleExit = async (email) => {
     try {
-      const res = await axios.post("http://localhost:5001/api/exit", { email }); // Make sure this route exists
+      const res = await axios.post("http://localhost:5001/api/internships/exit", { email }); // Make sure this route exists
       alert(res.data.message);
 
       // Update UI instantly

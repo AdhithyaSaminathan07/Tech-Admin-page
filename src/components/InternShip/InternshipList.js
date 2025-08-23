@@ -6,7 +6,7 @@ const InternshipList = () => {
 
 const handleConfirm = async (student) => {
   try {
-    await axios.post("http://localhost:5001/api/confirm-student", student);
+    await axios.post("http://localhost:5001/api/internships/confirm-student", student);
     alert("Student confirmed");
   } catch (error) {
     alert("Error confirming student");
@@ -20,7 +20,7 @@ const handleReject = (student) => {
 
 
   useEffect(() => {
-    axios.get('http://localhost:5001/api/students')  // Correct endpoint
+    axios.get('http://localhost:5001/api/internships/students') // Correct endpoint
       .then((res) => {
         setInternships(res.data);
       })

@@ -1,22 +1,13 @@
-// const Dashboard = () => {
-//   return (
-//     <div>
-//       <h1 className="text-3xl font-bold mb-4">Welcome to the Admin Panel of Tech Vaseegrah</h1>
-//     </div>
-//   );
-// };
-
-// export default Dashboard;
-
-import InternshipList from './InternShip/InternshipList';
-
-
-
+import React from "react";
+import SendFormBox from "./InternShip/SendFormBox";
 
 const InternshipPage = () => {
   return (
     <div className="p-6">
-     <p>Welcome to Tech vaseegrah Intern ship Page</p>
+      <h1 className="text-2xl font-bold mb-4 text-white">Admin Dashboard</h1>
+      <div className="grid grid-cols-1 gap-4">
+        <SendFormBox defaultLink="https://in-house-admission-form.vercel.app/" />
+      </div>
     </div>
   );
 };
